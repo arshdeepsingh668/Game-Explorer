@@ -1,0 +1,629 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Explorer</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0c0d16;
+            color: white;
+        }
+
+        header {
+            background-color: #151522;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 5%;
+            border-bottom: 3px solid #8b3dff;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            font-style: italic;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #a743ff;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #b76aff;
+        }
+
+        .hero {
+            min-height: 350px;
+            padding: 65px 5%;
+            background-image: linear-gradient(
+                to right,
+                #0c0d16,
+                rgba(12, 13, 22, 0.8),
+                rgba(12, 13, 22, 0.1)
+            ), url("https://cdn.akamai.steamstatic.com/steam/apps/1091500/library_hero.jpg");
+            background-size: cover;
+            background-position: center;
+            border-bottom: 4px solid #8b3dff;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            font-style: italic;
+            max-width: 600px;
+        }
+
+        .hero h1 span {
+            color: #b345ff;
+        }
+
+        .hero p {
+            color: #dddddd;
+            font-size: 18px;
+            line-height: 1.6;
+            max-width: 480px;
+            margin: 15px 0;
+        }
+
+        .start {
+            display: inline-block;
+            background-color: #8235ed;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .start:hover {
+            background-color: #a743ff;
+        }
+
+        main {
+            width: 94%;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        section {
+            margin-top: 35px;
+        }
+
+        .heading {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .heading h2 {
+            font-size: 28px;
+            font-style: italic;
+        }
+
+        .heading span {
+            color: #a743ff;
+        }
+
+        .line {
+            height: 2px;
+            background-color: #403651;
+            flex: 1;
+        }
+
+        .game-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .game {
+            width: calc(33.33% - 12px);
+            display: flex;
+            flex-direction: column;
+            background-color: #1c1e30;
+            border: 1px solid #35364e;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .game:hover {
+            border-color: #a743ff;
+            transform: translateY(-5px);
+        }
+
+        .game img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .info {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .info h3 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .rating {
+            color: #ffcc33;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .info p {
+            color: #c5c5d4;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .genre {
+            color: #c185ff;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: #b76aff;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .trailer {
+            display: inline-block;
+            background-color: #7130c9;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 5px;
+            align-self: flex-start;
+            margin-top: auto;
+        }
+
+        .trailer:hover {
+            background-color: #a743ff;
+        }
+
+        .about {
+            background: linear-gradient(
+                to right,
+                #202037,
+                #332052
+            );
+            border-left: 5px solid #a743ff;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 35px 0;
+        }
+
+        .about h2 {
+            color: #c07cff;
+            margin-bottom: 10px;
+        }
+
+        .about p {
+            color: #d4d4e2;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #151522;
+            border-top: 1px solid #7130c9;
+            color: #bbbbcc;
+            font-size: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .game {
+                width: calc(50% - 9px);
+            }
+
+            header {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav a {
+                margin: 5px;
+                font-size: 14px;
+            }
+
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .game {
+                width: 100%;
+            }
+
+            .heading h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="#home" class="logo">🎮 Game <span>Explorer</span></a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#pc">PC Games</a>
+            <a href="#mobile">Mobile Games</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <div class="hero" id="home">
+        <h1>Explore the World of <span>Games</span></h1>
+
+        <p>
+            Discover popular PC and mobile games.
+            Explore game descriptions, ratings,
+            prices and official trailers.
+        </p>
+
+        <a href="#pc" class="start">Start Exploring →</a>
+    </div>
+
+    <main>
+
+        <section id="pc">
+
+            <div class="heading">
+                <h2>💻 Popular <span>PC Games</span></h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="game-list">
+
+                <div class="game">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg" alt="Grand Theft Auto V">
+
+                    <div class="info">
+                        <h3>Grand Theft Auto V</h3>
+
+                        <div class="rating">★ 4.8 / 5</div>
+
+                        <div class="genre">Action / Open World</div>
+
+                        <p>
+                            Explore Los Santos, complete missions
+                            and experience the stories of three
+                            playable characters.
+                        </p>
+
+                        <div class="price">Price: Paid Game</div>
+
+                        <a class="trailer" href="https://www.youtube.com/results?search_query=GTA+V+official+trailer" target="_blank">Watch Trailer ▶</a>
+                    </div>
+                </div>
+
+                <div class="game">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/1091500/header.jpg" alt="Cyberpunk 2077">
+
+                    <div class="info">
+                        <h3>Cyberpunk 2077</h3>
+
+                        <div class="rating">★ 4.6 / 5</div>
+
+                        <div class="genre">RPG / Adventure</div>
+
+                        <p>
+                            Enter Night City, a futuristic
+                            open world filled with technology,
+                            dangerous missions and adventure.
+                        </p>
+
+                        <div class="price">Price: Paid Game</div>
+
+                        <a class="trailer" href="https://www.youtube.com/results?search_query=Cyberpunk+2077+official+trailer" target="_blank">Watch Trailer ▶</a>
+                    </div>
+                </div>
+
+                <div class="game">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/1174180/header.jpg" alt="Red Dead Redemption 2">
+
+                    <div class="info">
+                        <h3>Red Dead Redemption 2</h3>
+
+                        <div class="rating">★ 4.8 / 5</div>
+
+                        <div class="genre">Action / Adventure</div>
+
+                        <p>
+                            Follow the story of Arthur Morgan
+                            as he explores the American frontier
+                            with his outlaw gang.
+                        </p>
+
+                        <div class="price">Price: Paid Game</div>
+
+                        <a class="trailer" href="https://www.youtube.com/results?search_query=Red+Dead+Redemption+2+official+trailer" target="_blank">Watch Trailer ▶</a>
+                    </div>
+                </div>
+
+                <div class="game">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/1551360/header.jpg" alt="Forza Horizon 5">
+
+                    <div class="info">
+                        <h3>Forza Horizon 5</h3>
+
+                        <div class="rating">★ 4.7 / 5</div>
+
+                        <div class="genre">Racing / Open World</div>
+
+                        <p>
+                            Drive exciting cars across Mexico
+                            and participate in different
+                            racing events.
+                        </p>
+
+                        <div class="price">Price: Paid Game</div>
+
+                        <a class="trailer" href="https://www.youtube.com/results?search_query=Forza+Horizon+5+official+trailer" target="_blank">Watch Trailer ▶</a>
+                    </div>
+                </div>
+
+                <div class="game">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/730/header.jpg" alt="Counter Strike 2">
+
+                    <div class="info">
+                        <h3>Counter-Strike 2</h3>
+
+                        <div class="rating">★ 4.5 / 5</div>
+
+                        <div class="genre">FPS / Multiplayer</div>
+
+                        <p>
+                            A competitive first-person
+                            shooting game where two teams
+                            compete in tactical matches.
+                        </p>
+
+                        <div class="price">Price: Free to Play</div>
+
+                        <a class="trailer" href="https://www.youtube.com/results?search_query=Counter+Strike+2+official+trailer" target="_blank">Watch Trailer ▶</a>
+                    </div>
+                </div>
+
+                <div class="game">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/1172470/header.jpg" alt="Apex Legends">
+
+                    <div class="info">
+                        <h3>Apex Legends</h3>
+
+                        <div class="rating">★ 4.4 / 5</div>
+
+                        <div class="genre">Battle Royale / FPS</div>
+
+                        <p>
+                            Play as unique characters
+                            and work with your team in
+                            exciting battle royale matches.
+                        </p>
+
+                        <div class="price">Price: Free to Play</div>
+
+                        <a class="trailer" href="https://www.youtube.com/results?search_query=Apex+Legends+official+trailer" target="_blank">Watch Trailer ▶</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="mobile">
+
+            <div class="heading">
+                <h2>📱 Popular <span>Mobile Games</span></h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="game-list">
+
+                <div class="game">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/578080/header.jpg" alt="PUBG">
+
+                    <div class="info">
+                        <h3>BGMI</h3>
+
+                        <div class="rating">★ 4.3 / 5</div>
+
+                        <div class="genre">Battle Royale</div>
+
+                        <p>
+                            Battlegrounds Mobile India is a
+                            multiplayer survival game where
+                            players compete to be the last survivor.
+                        </p>
+
+                        <div class="price">Price: Free to Play</div>
+
+                        <a class="trailer" href="https://www.youtube.com/results?search_query=BGMI+official+trailer" target="_blank">Watch Trailer ▶</a>
+                    </div>
+                </div>
+
+                <div class="game">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/1316470/header.jpg" alt="Free Fire MAX">
+
+                    <div class="info">
+                        <h3>Free Fire MAX</h3>
+
+                        <div class="rating">★ 4.4 / 5</div>
+
+                        <div class="genre">Battle Royale / Action</div>
+
+                        <p>
+                            A fast-paced battle royale game
+                            where players collect equipment
+                            and fight to survive.
+                        </p>
+
+                        <div class="price">Price: Free to Play</div>
+
+                        <a class="trailer" href="https://www.youtube.com/results?search_query=Free+Fire+MAX+official+trailer" target="_blank">Watch Trailer ▶</a>
+                    </div>
+                </div>
+
+                <div class="game">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/2767030/header.jpg" alt="Genshin Impact">
+
+                    <div class="info">
+                        <h3>Genshin Impact</h3>
+
+                        <div class="rating">★ 4.7 / 5</div>
+
+                        <div class="genre">RPG / Adventure</div>
+
+                        <p>
+                            Explore a beautiful fantasy world
+                            filled with magical characters,
+                            quests and exciting battles.
+                        </p>
+
+                        <div class="price">Price: Free to Play</div>
+
+                        <a class="trailer" href="https://www.youtube.com/results?search_query=Genshin+Impact+official+trailer" target="_blank">Watch Trailer ▶</a>
+                    </div>
+                </div>
+
+                <div class="game">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/945360/header.jpg" alt="Among Us">
+
+                    <div class="info">
+                        <h3>Among Us</h3>
+
+                        <div class="rating">★ 4.5 / 5</div>
+
+                        <div class="genre">Multiplayer / Puzzle</div>
+
+                        <p>
+                            Play with friends, complete
+                            spaceship tasks and discover
+                            the hidden impostor.
+                        </p>
+
+                        <div class="price">Price: Free on Mobile</div>
+
+                        <a class="trailer" href="https://www.youtube.com/results?search_query=Among+Us+official+trailer" target="_blank">Watch Trailer ▶</a>
+                    </div>
+                </div>
+
+                <div class="game">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/413150/header.jpg" alt="Stardew Valley">
+
+                    <div class="info">
+                        <h3>Stardew Valley</h3>
+
+                        <div class="rating">★ 4.8 / 5</div>
+
+                        <div class="genre">Simulation / Farming</div>
+
+                        <p>
+                            Build your own farm, grow crops,
+                            explore mines and make friends
+                            with villagers.
+                        </p>
+
+                        <div class="price">Price: Paid Game</div>
+
+                        <a class="trailer" href="https://www.youtube.com/results?search_query=Stardew+Valley+official+trailer" target="_blank">Watch Trailer ▶</a>
+                    </div>
+                </div>
+
+                <div class="game">
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/1284190/header.jpg" alt="Minecraft">
+
+                    <div class="info">
+                        <h3>Minecraft</h3>
+
+                        <div class="rating">★ 4.8 / 5</div>
+
+                        <div class="genre">Sandbox / Survival</div>
+
+                        <p>
+                            Build structures, explore worlds,
+                            collect resources and survive
+                            in a block-based environment.
+                        </p>
+
+                        <div class="price">Price: Paid Game</div>
+
+                        <a class="trailer" href="https://www.youtube.com/results?search_query=Minecraft+official+trailer" target="_blank">Watch Trailer ▶</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <h2>About Game Explorer</h2>
+
+            <p>
+                Game Explorer is a gaming information website
+                created for gaming lovers. Here you can explore
+                popular PC and mobile games, read descriptions,
+                check ratings and watch trailers.
+            </p>
+
+            <p>
+                This website is for information only.
+                No login or signup is required, and games
+                cannot be purchased from this website.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Game Explorer</p>
+        <p>Made with HTML and CSS</p>
+    </footer>
+
+</body>
+</html>
